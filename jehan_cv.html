@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jehan Reza Pahlevi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ec;
+    --bg2: #ede9e1;
+    --surface: #ffffff;
+    --border: #ddd8ce;
+    --accent: #2d5a3d;
+    --accent2: #3d7a54;
+    --text: #1a1a16;
+    --muted: #5a5a4e;
+    --dim: #9a9a8a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transition: transform 0.1s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(245,242,236,0.97), transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-name span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(45,90,61,0.06) 0%, transparent 70%);
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 360px;
+    height: 460px;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.5s forwards;
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px;
+    right: -20px; bottom: -20px;
+    border: 1px solid var(--accent);
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .photo-frame::after {
+    content: 'JRP';
+    position: absolute;
+    bottom: -40px;
+    right: -30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--border);
+    z-index: 0;
+    letter-spacing: -0.05em;
+  }
+
+  .photo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    overflow: hidden;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(1.05);
+  }
+
+  .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: var(--dim);
+  }
+
+  .photo-placeholder svg { opacity: 0.4; }
+
+  .photo-placeholder p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .hero-line {
+    position: absolute;
+    bottom: 0;
+    left: 4rem;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--accent));
+    opacity: 0;
+    animation: fadeIn 1s ease 1.2s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 8rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin-top: 0.5rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+
+  .contact-item:hover { border-color: var(--accent); background: rgba(200,169,110,0.05); }
+  .contact-item:hover::before { transform: scaleY(1); }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+
+  .contact-value { font-size: 0.88rem; color: var(--muted); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 4rem 3rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4.5px; top: 8px;
+    width: 9px; height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(200,169,110,0.2);
+  }
+
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-school {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-degree {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .timeline-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .timeline-points li {
+    font-size: 0.88rem;
+    color: var(--dim);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .skill-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover { border-color: rgba(200,169,110,0.3); }
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    position: relative;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+
+  .exp-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .exp-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(45,90,61,0.04), transparent 70%);
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  .exp-desc {
+    font-size: 0.88rem;
+    color: var(--dim);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .exp-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exp-points li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .exp-points li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.5rem;
+    top: 0.45rem;
+  }
+
+  .org-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  .deco-text {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--border);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 4rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    section { padding: 5rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+    .divider { margin: 0 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="deco-text">Teknik Informatika · Universitas Lampung</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">JRP</a>
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#pendidikan">Pendidikan</a></li>
+    <li><a href="#pengalaman">Pengalaman</a></li>
+    <li><a href="#keahlian">Keahlian</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Portfolio &amp; Curriculum Vitae</p>
+    <h1 class="hero-name">
+      Jehan<br><span>Reza</span><br>Pahlevi
+    </h1>
+    <p class="hero-desc">
+      Mahasiswa Teknik Informatika Universitas Lampung dengan ketertarikan pada bidang programming dan sistem operasi. Disiplin, bertanggung jawab, dan memiliki motivasi tinggi untuk terus berkembang di dunia teknologi.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3.86</div>
+        <div class="stat-label">GPA / 4.00</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2024</div>
+        <div class="stat-label">Angkatan</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Pencapaian</div>
+      </div>
+    </div>
+    <div class="hero-line"></div>
+    <p class="scroll-hint">Scroll to explore</p>
+  </div>
+
+ <div class="hero-right">
+    <div class="photo-frame">
+      <div class="photo-inner">
+        <img src="pasfoto.jpeg" alt="Jehan" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- TENTANG -->
+<section id="tentang">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Tentang</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        Jehan Reza Pahlevi adalah mahasiswa Teknik Informatika di Universitas Lampung, angkatan 2024, dengan IPK 3.86. Memiliki ketertarikan mendalam pada bidang pemrograman, sistem operasi, dan pengembangan teknologi.
+      </p>
+      <p>
+        Rekam jejak kepemimpinan yang konsisten sejak tingkat SMP hingga perguruan tinggi, aktif berorganisasi, dan memiliki pengalaman kerja di bidang teknologi informasi. Saat ini menjabat sebagai Bendahara Umum UKM Gradien Universitas Lampung.
+      </p>
+    </div>
+    <div>
+      <div class="contact-list">
+        <a href="tel:+6282180235465" class="contact-item">
+          <span class="contact-label">Telepon</span>
+          <span class="contact-value">+62 821-8023-5465</span>
+        </a>
+        <a href="mailto:jehanreza8@gmail.com" class="contact-item">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">jehanreza8@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jehanrezapahlevi" target="_blank" class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">jehanrezapahlevi</span>
+        </a>
+        <a href="https://github.com/JehanRezaPahlevi14" target="_blank" class="contact-item">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">JehanRezaPahlevi14</span>
+        </a>
+        <div class="contact-item">
+          <span class="contact-label">Lokasi</span>
+          <span class="contact-value">Bandar Lampung, Lampung</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Pendidikan</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-period">Aug 2024 — Jan 2028 (Expected)</div>
+      <div class="timeline-school">Universitas Lampung</div>
+      <div class="timeline-degree">S1 Teknik Informatika — IPK 3.86 / 4.00 · Bandar Lampung</div>
+      <ul class="timeline-points">
+        <li>Mempelajari pemrograman, struktur data, basis data, jaringan komputer, dan pengembangan web</li>
+        <li>Fokus pada analisis dan perancangan sistem serta kecerdasan buatan</li>
+        <li>Aktif di UKM Gradien sebagai Bendahara Umum</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Jul 2021 — May 2024</div>
+      <div class="timeline-school">SMKN 1 Tulang Bawang Tengah</div>
+      <div class="timeline-degree">Teknik Komputer dan Jaringan — 88.00 / 100 · Tulang Bawang Barat</div>
+      <ul class="timeline-points">
+        <li>Dipilih sebagai Wakil Ketua OSIS</li>
+        <li>Semifinalis LCC 4 Pilar</li>
+        <li>UKK TKJ: "Rancang Bangun Jaringan Berbasis Kabel dan Nirkabel dengan VLAN dan Routing" — predikat Sangat Kompeten</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Jul 2018 — May 2021</div>
+      <div class="timeline-school">SMPN 8 Tulang Bawang Barat</div>
+      <div class="timeline-degree">SMP — Nilai 89.55 / 100 · Tulang Bawang Barat</div>
+      <ul class="timeline-points">
+        <li>Wakil Ketua OSIS — koordinasi dan pelaksanaan kegiatan siswa</li>
+        <li>Ketua PIK-R — edukasi dan pengembangan remaja</li>
+        <li>Meraih Juara Umum 6 semester berturut-turut</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PENGALAMAN KERJA -->
+<section id="pengalaman">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Pengalaman</h2>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Magang Teknisi IT</div>
+        <div class="exp-company">LKP Retro Komputer — Way Halim, Bandar Lampung</div>
+      </div>
+      <div class="exp-period">May 2023<br>Sep 2023</div>
+    </div>
+    <p class="exp-desc">
+      LKP Retro Komputer adalah lembaga kursus dan pelatihan di bidang TI yang menyediakan program Microsoft Office, desain grafis, AutoCAD, teknisi komputer, serta memiliki unit usaha toko aksesoris dan komponen komputer.
+    </p>
+    <ul class="exp-points">
+      <li>Perbaikan dan perawatan komputer (hardware & software) serta instalasi sistem operasi dan aplikasi</li>
+      <li>Troubleshooting sistem komputer dan jaringan dasar (LAN)</li>
+      <li>Memberikan dukungan teknis dalam kegiatan kursus Microsoft Office dan desain grafis</li>
+      <li>Melayani pelanggan dan membantu proses penjualan dan administrasi toko</li>
+      <li>Konsultasi teknis kepada pengguna serta mengembangkan keterampilan problem solving dan komunikasi</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Wakil Bendahara Umum &amp; Bendahara Umum</div>
+        <div class="exp-company">UKM-U Gradien — Universitas Lampung</div>
+      </div>
+      <div class="exp-period">Nov 2024<br>Present</div>
+    </div>
+    <div class="org-badge">
+      <span>●</span> Aktif
+    </div>
+    <p class="exp-desc">
+      Unit kegiatan mahasiswa yang berfokus pada pengembangan keterampilan pemrograman, desain, dan inovasi digital melalui pelatihan, proyek, dan kompetisi.
+    </p>
+    <ul class="exp-points">
+      <li>Mengelola dan mencatat seluruh transaksi keuangan UKM Gradien</li>
+      <li>Menyusun laporan keuangan berkala untuk transparansi dan akurasi data</li>
+      <li>Berkoordinasi dengan pengurus dalam perencanaan dan pengalokasian anggaran</li>
+      <li>Menjaga efisiensi penggunaan dana dan mendukung kelancaran program kerja</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- KEAHLIAN -->
+<section id="keahlian">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Keahlian</h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">⌨️</div>
+      <div class="skill-card-title">Hard Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pemrograman</span>
+        <span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">Jaringan Komputer</span>
+        <span class="skill-tag">Perakitan PC</span>
+        <span class="skill-tag">Troubleshooting</span>
+        <span class="skill-tag">Desain Grafis</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🧠</div>
+      <div class="skill-card-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Kepemimpinan</span>
+        <span class="skill-tag">Komunikasi</span>
+        <span class="skill-tag">Kerja Tim</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Manajemen Waktu</span>
+        <span class="skill-tag">Public Speaking</span>
+        <span class="skill-tag">Adaptabilitas</span>
+        <span class="skill-tag">Ketelitian</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">📜</div>
+      <div class="skill-card-title">Sertifikasi</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Teknisi Komputer Jaringan</span>
+        <span class="skill-tag">UKK TKJ — Sangat Kompeten</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Jehan Reza Pahlevi</div>
+  <div class="footer-copy">Teknik Informatika · Universitas Lampung · 2024</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .contact-item, .skill-card, .exp-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      ring.style.transform = 'scale(1.4)';
+      ring.style.opacity = '0.8';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .skill-card, .exp-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
